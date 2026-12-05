@@ -7,6 +7,12 @@ evidence change with retrieval depth `K` and per-session context budget `B` on
 The repository contains the production harness under [`msat/`](msat/) and the
 conference manuscript, figures, and replication package under [`paper/`](paper/).
 
+## Release
+
+The current release is [MemSat v1.0.1](https://github.com/Celestial-0/MemSat/releases/tag/v1.0.1).
+Download the [compiled manuscript PDF](https://github.com/Celestial-0/MemSat/releases/download/v1.0.1/MemSat.pdf)
+or read the [release notes](.github/release-notes/v1.0.1.md).
+
 ## Layout
 
 - `msat/` — Python CLI, configuration bundle, analysis code, tests, and committed result artifacts.

@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
   pull_request:
     branches:
       - main
@@ -47,11 +49,12 @@ jobs:
           if-no-files-found: error
 
       - name: Publish PDF to GitHub Release
-        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: "MemSat manuscript"
-          body: "Official MemSat manuscript build compiled from LaTeX with Tectonic."
+          tag_name: ${{ github.ref_name }}
+          name: MemSat ${{ github.ref_name }}
+          body_path: .github/release-notes/${{ github.ref_name }}.md
           files: MemSat.pdf
+          fail_on_unmatched_files: true
           make_latest: true
