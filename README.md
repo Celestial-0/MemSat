@@ -9,7 +9,9 @@ conference manuscript, figures, and replication package under [`paper/`](paper/)
 
 ## Release
 
-The current release is [MemSat v1.0.1](https://github.com/Celestial-0/MemSat/releases/tag/v1.0.1).
+The manuscript version is **v1.0.2**; see the [release notes](.github/release-notes/v1.0.2.md).
+
+The latest published release is [MemSat v1.0.1](https://github.com/Celestial-0/MemSat/releases/tag/v1.0.1).
 Download the [compiled manuscript PDF](https://github.com/Celestial-0/MemSat/releases/download/v1.0.1/MemSat.pdf)
 or read the [release notes](.github/release-notes/v1.0.1.md).
 
@@ -110,3 +112,17 @@ pilot records plus a replay script. From the repository root:
 uv run --no-project --python 3.12 --with-requirements paper/reproduction/requirements.txt \
   python paper/reproduction/replay.py
 ```
+
+The replay script uses Plotly and Kaleido to regenerate all six manuscript
+figures as opaque 600 dpi PNGs. Kaleido requires Chrome; install it with
+`uv run --no-project --python 3.12 --with-requirements paper/reproduction/requirements.txt plotly_get_chrome`
+if Chrome is not already installed. The script keeps `paper/src/figures/`,
+`paper/figures/`, and the existing `paper/overleaf/fig/` folder synchronized.
+All manuscript figure references use PNG files.
+Each figure exports in a separate worker with a 45-second timeout. Progress and
+timings appear on stderr, while stdout contains only the replayed analysis JSON.
+
+To compile the paper, run `tectonic -X build` from `paper/`. The output is
+`paper/build/MemSat/MemSat.pdf`. For Overleaf, upload `main.tex`, `refs.bib`,
+and `fig/` from `paper/overleaf/`, or upload `paper/overleaf/MemSat-overleaf.zip`.
+Select `main.tex` as the main document and use pdfLaTeX.

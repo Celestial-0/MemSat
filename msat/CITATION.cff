@@ -11,8 +11,8 @@ abstract: >-
   sign prediction. The harness also computes a retriever-independent analytical
   recall ceiling directly from benchmark metadata at zero API cost.
 type: software
-version: 0.1.0
-date-released: "2026-10-12"
+version: 1.0.2
+date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/Celestial-0/MemSat"
 url: "https://github.com/Celestial-0/MemSat"
@@ -30,7 +30,7 @@ preferred-citation:
   type: software
   title: "msat — MemSat Experimental Harness"
   year: 2026
-  version: 0.1.0
+  version: 1.0.2
   authors:
     - name: "MemSat team"
   license: MIT

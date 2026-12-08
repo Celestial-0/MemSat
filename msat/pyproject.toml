@@ -1,6 +1,6 @@
 [project]
 name = "msat"
-version = "1.0.1"
+version = "1.0.2"
 description = "MemSat experimental harness — retrieval depth x context budget in agent long-term memory"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
